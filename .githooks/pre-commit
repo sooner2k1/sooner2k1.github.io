@@ -48,13 +48,11 @@ fi
 # Treat any ERR from gitleaks as a failed scan.
 gl_rc=0
 gl_out=$(gitleaks git --staged --redact -v 2>&1) || gl_rc=$?
-printf '%s
-' "$gl_out"
+printf '%s\n' "$gl_out"
 if [ "$gl_rc" -ne 0 ]; then
   exit 1
 fi
-if printf '%s
-' "$gl_out" | grep -q 'ERR'; then
+if printf '%s\n' "$gl_out" | grep -q 'ERR'; then
   echo "pre-commit: blocked -- gitleaks reported an error, so the secret scan cannot be trusted." >&2
   echo "  Usual cause on the shared drive is a damaged commit-graph. Fix it with:" >&2
   echo "    rm -rf .git/objects/info/commit-graph .git/objects/info/commit-graphs" >&2
