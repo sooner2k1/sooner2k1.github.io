@@ -4,33 +4,18 @@ What is true now, for any agent resuming this project. Keep it under 8 KB. Repla
 finished items leave this file in the same task (history stays in git and `docs/ai-handoffs/`).
 Rules: the shared workspace protocol, project-state section.
 
-Last updated: YYYY-MM-DD by <agent>
+Last updated: 2026-12-06 by Claude
 
 ## Current focus
 
-- One or two lines on what the project is working toward right now.
-
-## In flight
-
-- Item, owner/agent if relevant, where it stands. Link the open handoff instead of copying it.
+- None. The site only serves redirects to sfnlab.com for old app links.
 
 ## Live state (verify before acting)
 
-- Fact about a live system (store review, deployment, version). Last verified YYYY-MM-DD; how to check.
-
-## Blockers and operator-only steps
-
-- Anything waiting on the operator or an outside party.
-
-## Next actions
-
-1. The next concrete step.
+- <https://sooner2k1.github.io/>, `/claimcaddy/support/` and `/claimcaddy/privacy/` redirect to sfnlab.com. Last verified 2026-12-06; `curl -s https://sooner2k1.github.io/claimcaddy/privacy/ | grep url=`.
+- The repo is public. Every commit uses the GitHub noreply identity, never a personal name or email.
 
 ## Decisions
 
-- YYYY-MM-DD: decision, and why. Remove when superseded.
-
-## Do not retry
-
-- Approaches already tried that failed, and why, so the next session skips them.
-
+- 2026-12-06: history was rewritten to the noreply identity and the repo was deleted and recreated so GitHub no longer serves the old commits by SHA. Pages is legacy build from `main` at `/`. If the repo is ever recreated again, re-enable Pages with `gh api -X POST repos/sooner2k1/sooner2k1.github.io/pages -f 'source[branch]=main' -f 'source[path]=/'`.
+- 2026-12-06: do not put workspace paths, internal repo names, or incident details in this repo. Everything here is public.
